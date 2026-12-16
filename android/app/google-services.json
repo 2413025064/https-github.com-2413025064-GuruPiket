@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "461815952654",
+    "project_id": "gurupiket-96689",
+    "storage_bucket": "gurupiket-96689.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:461815952654:android:e918ef71585385bd6d135f",
+        "android_client_info": {
+          "package_name": "com.example.apk1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdxQ-_cPmRz8fyxbBrCzjUHOApZs5eq7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
