@@ -2,64 +2,95 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF1F4E78);
-  static const Color secondaryColor = Color(0xFF2C3E50);
-  static const Color backgroundColor = Color(0xFFF5F7FA);
+  static const Color primaryBlue = Color(0xFF1D5BF0);
+  static const Color deepBlue = Color(0xFF0A47B5);
+  static const Color background = Color(0xFFF6F8FC);
+  static const Color surface = Colors.white;
+  static const Color softBlue = Color(0xFFEDF2FF);
+  static const Color softBlueBorder = Color(0xFFDCE5FF);
+  static const Color cardBorder = Color(0xFFE9EEF8);
+  static const Color navy = Color(0xFF111B33);
+  static const Color bodyText = Color(0xFF334155);
+  static const Color muted = Color(0xFF64748B);
+  static const Color success = Color(0xFF15803D);
+  static const Color successSoft = Color(0xFFDCFCE7);
+  static const Color danger = Color(0xFFDC2626);
+  static const Color dangerSoft = Color(0xFFFEE2E2);
+  static const Color warning = Color(0xFFB45309);
+  static const Color warningSoft = Color(0xFFFEF3C7);
+
+  // Alias agar kompatibel dengan halaman versi awal
+  static const Color primaryColor = primaryBlue;
+  static const Color secondaryColor = navy;
+  static const Color backgroundColor = background;
 
   static ThemeData get theme {
     return ThemeData(
-      primaryColor: primaryColor,
-      scaffoldBackgroundColor: backgroundColor,
-      colorScheme:
-          ColorScheme.fromSeed(seedColor: primaryColor, primary: primaryColor),
-
-      // 👇 JALAN PINTAS: Langsung panggil fontFamily-nya saja, hindari TextTheme()
+      useMaterial3: true,
+      primaryColor: primaryBlue,
+      scaffoldBackgroundColor: background,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryBlue,
+        primary: primaryBlue,
+        surface: surface,
+      ),
       fontFamily: GoogleFonts.poppins().fontFamily,
-
       appBarTheme: const AppBarTheme(
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
+        backgroundColor: surface,
+        foregroundColor: navy,
         elevation: 0,
-        centerTitle: true,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          color: Colors.white,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+          color: navy,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
+          backgroundColor: primaryBlue,
           foregroundColor: Colors.white,
-          minimumSize: const Size(double.infinity, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryColor,
-          side: const BorderSide(color: primaryColor, width: 2),
-          minimumSize: const Size(double.infinity, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold),
+          foregroundColor: navy,
+          side: const BorderSide(color: cardBorder),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: const Color(0xFFF1F4FB),
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Colors.grey),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFE7ECF7)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: primaryColor),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: primaryBlue, width: 1.5),
         ),
       ),
-      useMaterial3: true,
     );
   }
 }

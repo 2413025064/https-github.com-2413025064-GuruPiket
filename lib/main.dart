@@ -1,21 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-
-// import 'package:firebase_core/firebase_core.dart';
-// import 'firebase_options.dart'; 
-
+import 'firebase_options.dart';
 import 'theme/app_theme.dart';
 import 'services/app_store.dart';
 import 'screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   runApp(const GuruPiketApp());
 }
@@ -32,8 +29,8 @@ class GuruPiketApp extends StatelessWidget {
       child: MaterialApp(
         title: 'GuruPiket',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.theme, 
-        home: const SplashScreen(), 
+        theme: AppTheme.theme,
+        home: const SplashScreen(),
       ),
     );
   }
